@@ -93,11 +93,14 @@ export default function HeroSection() {
               <Rocket className="mr-2 h-5 w-5" />🚀 Explore My Universe
             </Button>
             <Button
+              asChild
               size="lg"
               className="glass-morphism hover:animate-glow-hover text-white border-green-400 hover:border-green-300 px-8 py-4 text-lg bg-transparent"
               variant="outline"
             >
-              <Download className="mr-2 h-5 w-5" />📄 Download Resume
+              <a href="/Kiriti_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <Download className="mr-2 h-5 w-5" />📄 Download Resume
+              </a>
             </Button>
           </motion.div>
         </motion.div>
