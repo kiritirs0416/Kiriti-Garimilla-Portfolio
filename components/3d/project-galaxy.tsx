@@ -12,48 +12,36 @@ import { Card, CardContent } from "@/components/ui/card"
 const projectsData = [
   {
     id: 1,
-    name: "AI Chat Platform",
-    category: "ai",
+    name: "Voice Controlled Wheelchair",
+    category: "backend",
     position: [2, 1, 0],
     color: "#00ffff",
-    description: "Real-time AI-powered chat application with natural language processing.",
-    technologies: ["React", "Node.js", "OpenAI", "WebSocket"],
+    description: "Smart wheelchair system using Arduino Uno and HC-05 Bluetooth module for voice-activated navigation and control.",
+    technologies: ["Arduino Uno", "Bluetooth HC-05", "Embedded C", "Voice Control"],
     github: "https://github.com",
     demo: "https://demo.com",
     image: "/placeholder.svg?height=200&width=300",
   },
   {
     id: 2,
-    name: "E-commerce Platform",
-    category: "frontend",
+    name: "Virtual Fencing Using YOLO",
+    category: "ai",
     position: [-2, -1, 1],
     color: "#ff00ff",
-    description: "Modern e-commerce platform with advanced filtering and payment integration.",
-    technologies: ["Next.js", "Stripe", "Prisma", "PostgreSQL"],
+    description: "Agriculture surveillance system using Raspberry Pi 5 and deep learning for precision farming and crop protection.",
+    technologies: ["YOLO", "Raspberry Pi 5", "Python", "Computer Vision"],
     github: "https://github.com",
     demo: "https://demo.com",
     image: "/placeholder.svg?height=200&width=300",
   },
   {
     id: 3,
-    name: "API Gateway",
+    name: "UWB Artificial Magnetic Conductor",
     category: "backend",
     position: [0, 2, -2],
     color: "#ffff00",
-    description: "Scalable API gateway with rate limiting, authentication, and monitoring.",
-    technologies: ["Node.js", "Redis", "Docker", "AWS"],
-    github: "https://github.com",
-    demo: "https://demo.com",
-    image: "/placeholder.svg?height=200&width=300",
-  },
-  {
-    id: 4,
-    name: "Open Source UI Library",
-    category: "opensource",
-    position: [-1, 0, 2],
-    color: "#00ff00",
-    description: "Comprehensive React component library with TypeScript support.",
-    technologies: ["React", "TypeScript", "Storybook", "Rollup"],
+    description: "Simulated ultrawide band AMC structure at 1.25 GHz using CST Microwave Studio for enhanced antenna performance.",
+    technologies: ["CST Studio", "RF Design", "Antenna Theory", "MATLAB"],
     github: "https://github.com",
     demo: "https://demo.com",
     image: "/placeholder.svg?height=200&width=300",
@@ -109,21 +97,26 @@ function ProjectPlanet({ project, onClick, isSelected }: any) {
 function FallbackProjectGrid({ projects, onProjectClick }: any) {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {projects.map((project: any) => (
+      {projects.map((project: any, index: number) => (
         <motion.div
           key={project.id}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.2, duration: 0.6 }}
           whileHover={{ scale: 1.05 }}
           onClick={() => onProjectClick(project)}
           className="cursor-pointer"
         >
-          <Card className="glass-morphism border-white/20 hover:border-cyan-400/50 transition-all duration-300">
+          <Card className="glass-morphism border-sky-400/30 hover:border-sky-400/70 transition-all duration-300 hover:animate-glow-hover">
             <CardContent className="p-4">
-              <div
-                className="w-full h-32 rounded-lg mb-4 flex items-center justify-center text-4xl"
+              <motion.div
+                className="w-full h-32 rounded-lg mb-4 flex items-center justify-center text-4xl overflow-hidden"
                 style={{ backgroundColor: project.color + "20" }}
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
               >
                 🚀
-              </div>
+              </motion.div>
               <h3 className="text-lg font-bold text-white mb-2">{project.name}</h3>
               <p className="text-white/70 text-sm line-clamp-2">{project.description}</p>
             </CardContent>
@@ -216,10 +209,12 @@ export default function ProjectGalaxy({ selectedFilter }: ProjectGalaxyProps) {
             >
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <img
+                  <motion.img
                     src={selectedProject.image || "/placeholder.svg?height=200&width=300"}
                     alt={selectedProject.name}
                     className="w-full h-48 object-cover rounded-lg mb-4"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.6, ease: "easeOut" }}
                   />
                 </div>
 
@@ -239,7 +234,7 @@ export default function ProjectGalaxy({ selectedFilter }: ProjectGalaxyProps) {
                   <div className="flex gap-4">
                     <Button
                       variant="outline"
-                      className="glass-morphism border-cyan-400 text-cyan-400 hover:bg-cyan-400/20 bg-transparent"
+                      className="glass-morphism border-sky-400 text-sky-400 hover:bg-sky-400/20 hover:animate-glow-hover bg-transparent"
                       asChild
                     >
                       <a href={selectedProject.github} target="_blank" rel="noopener noreferrer">
@@ -250,7 +245,7 @@ export default function ProjectGalaxy({ selectedFilter }: ProjectGalaxyProps) {
 
                     <Button
                       variant="outline"
-                      className="glass-morphism border-purple-400 text-purple-400 hover:bg-purple-400/20 bg-transparent"
+                      className="glass-morphism border-green-400 text-green-400 hover:bg-green-400/20 hover:animate-glow-hover bg-transparent"
                       asChild
                     >
                       <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer">

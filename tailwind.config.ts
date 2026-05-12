@@ -64,6 +64,9 @@ const config: Config = {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+        midnight: "#000000",
+        cyber: "#22272f",
+        electric: "#0f4a7a",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -84,13 +87,25 @@ const config: Config = {
           "50%": { transform: "translateY(-20px)" },
         },
         glow: {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(0, 255, 255, 0.5)" },
-          "50%": { boxShadow: "0 0 40px rgba(0, 255, 255, 0.8)" },
+          "0%, 100%": { boxShadow: "0 0 20px rgba(0, 150, 255, 0.6)" },
+          "50%": { boxShadow: "0 0 40px rgba(100, 200, 255, 0.9)" },
+        },
+        glowHover: {
+          "0%": { boxShadow: "0 0 10px rgba(100, 180, 255, 0.5), 0 0 20px rgba(100, 200, 255, 0.4)" },
+          "100%": { boxShadow: "0 0 30px rgba(100, 200, 255, 0.8), 0 0 50px rgba(150, 220, 255, 0.7)" },
         },
         liquidFlow: {
           "0%": { backgroundPosition: "0% 50%" },
           "50%": { backgroundPosition: "100% 50%" },
           "100%": { backgroundPosition: "0% 50%" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        slideUp: {
+          "0%": { opacity: "0", transform: "translateY(30px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
@@ -98,7 +113,11 @@ const config: Config = {
         "accordion-up": "accordion-up 0.2s ease-out",
         float: "float 6s ease-in-out infinite",
         glow: "glow 2s ease-in-out infinite alternate",
+        glowHover: "glowHover 1.5s ease-in-out infinite",
         liquidFlow: "liquidFlow 4s ease infinite",
+        fadeIn: "fadeIn 0.6s ease-out",
+        "smooth-fade": "fadeIn 0.9s ease-out both",
+        slideUp: "slideUp 0.8s ease-out",
       },
     },
   },

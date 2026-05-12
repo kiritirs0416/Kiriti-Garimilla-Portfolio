@@ -42,9 +42,10 @@ export default function HeroSection() {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: false, amount: 0.3 }}
           className="max-w-4xl mx-auto"
         >
           {/* Holographic Avatar */}
@@ -64,7 +65,7 @@ export default function HeroSection() {
             transition={{ delay: 0.8, duration: 1 }}
             className="text-6xl md:text-8xl font-bold mb-6 liquid-gradient font-sora"
           >
-            John Doe
+            Kiriti Rama Sai Garimilla
           </motion.h1>
 
           {/* Subheading */}
@@ -74,7 +75,7 @@ export default function HeroSection() {
             transition={{ delay: 1, duration: 0.8 }}
             className="text-xl md:text-2xl text-white/80 mb-8 font-light"
           >
-            Inventing tomorrow's web, one line of code at a time.
+            Proactive embedded systems developer and robotics enthusiast. Strong problem-solver committed to impactful innovation.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -86,14 +87,14 @@ export default function HeroSection() {
           >
             <Button
               size="lg"
-              className="glass-morphism hover:animate-glow text-white border-cyan-400 hover:border-cyan-300 px-8 py-4 text-lg bg-transparent"
+              className="glass-morphism hover:animate-glow-hover text-white border-sky-400 hover:border-sky-300 px-8 py-4 text-lg bg-transparent"
               variant="outline"
             >
               <Rocket className="mr-2 h-5 w-5" />🚀 Explore My Universe
             </Button>
             <Button
               size="lg"
-              className="glass-morphism hover:animate-glow text-white border-purple-400 hover:border-purple-300 px-8 py-4 text-lg bg-transparent"
+              className="glass-morphism hover:animate-glow-hover text-white border-green-400 hover:border-green-300 px-8 py-4 text-lg bg-transparent"
               variant="outline"
             >
               <Download className="mr-2 h-5 w-5" />📄 Download Resume

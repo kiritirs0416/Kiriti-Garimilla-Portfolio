@@ -27,9 +27,15 @@ export default function ProjectsSection() {
         </motion.div>
 
         {/* 3D Galaxy Container */}
-        <div className="h-[600px] w-full">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: false, amount: 0.2 }}
+          className="h-[600px] w-full"
+        >
           <ProjectGalaxy selectedFilter={selectedFilter} />
-        </div>
+        </motion.div>
       </div>
     </section>
   )

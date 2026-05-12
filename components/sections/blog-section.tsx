@@ -38,6 +38,14 @@ const blogPosts = [
   },
 ]
 
+function formatBlogDate(dateString: string) {
+  return new Date(dateString).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
+}
+
 const openSourceProjects = [
   {
     name: "react-3d-carousel",
@@ -107,7 +115,7 @@ export default function BlogSection() {
                           <div className="flex items-center gap-4 mb-4 text-sm text-white/60">
                             <div className="flex items-center gap-1">
                               <Calendar className="h-4 w-4" />
-                              {new Date(post.date).toLocaleDateString()}
+                              {formatBlogDate(post.date)}
                             </div>
                             <div className="flex items-center gap-1">
                               <Clock className="h-4 w-4" />
