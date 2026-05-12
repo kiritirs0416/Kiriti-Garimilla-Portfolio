@@ -98,7 +98,7 @@ export default function HeroSection() {
               className="glass-morphism hover:animate-glow-hover text-white border-green-400 hover:border-green-300 px-8 py-4 text-lg bg-transparent"
               variant="outline"
             >
-              <a href="/Kiriti_Resume.pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-5 w-5" />📄 Download Resume
               </a>
             </Button>
