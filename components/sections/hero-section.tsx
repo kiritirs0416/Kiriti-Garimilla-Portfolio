@@ -5,8 +5,8 @@ import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Download, Rocket, AlertCircle } from "lucide-react"
 import ParticleBackground from "@/components/3d/particle-background"
-import HolographicAvatar from "@/components/3d/holographic-avatar"
 import { isWebGLSupported } from "@/lib/webgl-utils"
+import Image from "next/image"
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -48,14 +48,24 @@ export default function HeroSection() {
           viewport={{ once: false, amount: 0.3 }}
           className="max-w-4xl mx-auto"
         >
-          {/* Holographic Avatar */}
+          {/* Profile Picture */}
           <motion.div
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="mb-8"
+            className="mb-8 flex justify-center"
           >
-            <HolographicAvatar />
+            <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-cyan-400/50 shadow-2xl shadow-cyan-400/50">
+              <div className="w-full h-full transform scale-110">
+                <Image
+                  src="/profile.jpg"
+                  alt="Kiriti Rama Sai Garimilla"
+                  fill
+                  className="object-cover object-center"
+                  priority
+                />
+              </div>
+            </div>
           </motion.div>
 
           {/* Name with Liquid Gradient */}
@@ -65,7 +75,7 @@ export default function HeroSection() {
             transition={{ delay: 0.8, duration: 1 }}
             className="text-6xl md:text-8xl font-bold mb-6 liquid-gradient font-sora"
           >
-            Kiriti Rama Sai Garimilla
+            Hi, I&apos;m Kiriti
           </motion.h1>
 
           {/* Subheading */}
@@ -73,9 +83,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.8 }}
-            className="text-xl md:text-2xl text-white/80 mb-8 font-light"
+            className="text-xl md:text-2xl text-muted-foreground mb-8 font-light"
           >
-            Proactive embedded systems developer and robotics enthusiast. Strong problem-solver committed to impactful innovation.
+            Robotics & Embedded Systems Engineer
           </motion.p>
 
           {/* CTA Buttons */}
@@ -85,20 +95,13 @@ export default function HeroSection() {
             transition={{ delay: 1.2, duration: 0.8 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
-            <Button
-              size="lg"
-              className="glass-morphism hover:animate-glow-hover text-white border-sky-400 hover:border-sky-300 px-8 py-4 text-lg bg-transparent"
-              variant="outline"
-            >
-              <Rocket className="mr-2 h-5 w-5" />🚀 Explore My Universe
+            <Button asChild size="lg" className="glass-morphism hover:animate-glow-hover text-white border-sky-400 hover:border-sky-300 px-8 py-4 text-lg bg-transparent" variant="outline">
+              <a href="/resume.pdf" download="Kiriti_Resume.pdf">
+                <Rocket className="mr-2 h-5 w-5" />🚀 Explore Projects
+              </a>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              className="glass-morphism hover:animate-glow-hover text-white border-green-400 hover:border-green-300 px-8 py-4 text-lg bg-transparent"
-              variant="outline"
-            >
-              <a href="/my_resume.pdf" target="_blank" rel="noopener noreferrer">
+            <Button asChild size="lg" className="glass-morphism hover:animate-glow-hover text-white border-green-400 hover:border-green-300 px-8 py-4 text-lg bg-transparent" variant="outline">
+              <a href="/resume.pdf" download="Kiriti_Resume.pdf">
                 <Download className="mr-2 h-5 w-5" />📄 Download Resume
               </a>
             </Button>

@@ -10,7 +10,9 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const { theme, resolvedTheme, setTheme } = useTheme()
+
+  const currentTheme = mounted ? resolvedTheme || theme : "dark"
 
   useEffect(() => {
     setMounted(true)
@@ -27,9 +29,11 @@ export default function Navigation() {
   const navItems = [
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
+    { name: "Experience", href: "#experience" },
+    { name: "Education", href: "#education" },
     { name: "Projects", href: "#projects" },
     { name: "Skills", href: "#skills" },
-    { name: "Blog", href: "#blog" },
+    { name: "Certifications", href: "#certifications" },
     { name: "Contact", href: "#contact" },
   ]
 
@@ -44,7 +48,7 @@ export default function Navigation() {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <motion.div whileHover={{ scale: 1.05 }} className="text-2xl font-bold liquid-gradient font-sora">
-            Kiriti Rama Sai
+            Kiriti Rama Sai Garimilla
           </motion.div>
 
           {/* Desktop Navigation */}
@@ -54,7 +58,7 @@ export default function Navigation() {
                 key={item.name}
                 href={item.href}
                 whileHover={{ scale: 1.1 }}
-                className="text-white/80 hover:text-cyan-400 transition-colors"
+                className="text-muted-foreground hover:text-cyan-400 transition-colors"
               >
                 {item.name}
               </motion.a>
@@ -62,16 +66,16 @@ export default function Navigation() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="text-white hover:text-cyan-400"
+              onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
+              className="text-muted-foreground hover:text-cyan-400"
             >
-              {mounted && (theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />)}
+              {mounted && (currentTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />)}
             </Button>
           </div>
 
           {/* Mobile Navigation */}
           <div className="md:hidden">
-            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="text-white">
+            <Button variant="ghost" size="icon" onClick={() => setIsOpen(!isOpen)} className="text-muted-foreground">
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
@@ -88,12 +92,23 @@ export default function Navigation() {
               <a
                 key={item.name}
                 href={item.href}
-                className="block py-2 text-white/80 hover:text-cyan-400 transition-colors"
+                className="block py-2 text-muted-foreground hover:text-cyan-400 transition-colors"
                 onClick={() => setIsOpen(false)}
               >
                 {item.name}
               </a>
             ))}
+            <div className="mt-4 pt-4 border-t border-white/10">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setTheme(currentTheme === "dark" ? "light" : "dark")}
+                className="w-full text-muted-foreground hover:text-cyan-400 justify-start"
+              >
+                {mounted && (currentTheme === "dark" ? <Sun className="h-4 w-4 mr-2" /> : <Moon className="h-4 w-4 mr-2" />)}
+                {mounted && (currentTheme === "dark" ? "Light Mode" : "Dark Mode")}
+              </Button>
+            </div>
           </motion.div>
         )}
       </div>

@@ -144,50 +144,17 @@ export default function ContactSection() {
               <CardContent className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Mail className="h-5 w-5 text-cyan-400" />
-                  <span className="text-white/80">kiritirs0416@gmail.com</span>
+                  <span className="text-muted-foreground">kiritirs0416@gmail.com</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-green-400" />
-                  <span className="text-white/80">+49 15511051410</span>
+                  <span className="text-muted-foreground">+49 15511051410</span>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <MapPin className="h-5 w-5 text-purple-400" />
-                  <span className="text-white/80">Germany & India</span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* AI Assistant */}
-            <Card className="glass-morphism border-white/20">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">🤖 AI Assistant</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-purple-400 flex items-center justify-center text-sm">
-                      AI
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-white/80 text-sm">
-                        Hi! I'm Kiriti's AI assistant. I can help answer questions about experience, projects, or how to get in touch.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    <Badge variant="secondary" className="bg-white/10 text-white cursor-pointer hover:bg-white/20">
-                      Tell me about Kiriti's experience
-                    </Badge>
-                    <Badge variant="secondary" className="bg-white/10 text-white cursor-pointer hover:bg-white/20">
-                      What technologies does Kiriti use?
-                    </Badge>
-                    <Badge variant="secondary" className="bg-white/10 text-white cursor-pointer hover:bg-white/20">
-                      Schedule a meeting
-                    </Badge>
-                  </div>
+                  <span className="text-muted-foreground">Cham, Germany – 93413</span>
                 </div>
               </CardContent>
             </Card>
@@ -201,16 +168,28 @@ export default function ContactSection() {
                 <div className="grid grid-cols-2 gap-4">
                   {[
                     {
-                      name: "Instagram",
-                      icon: "📸",
-                      color: "hover:text-pink-400",
-                      href: "https://instagram.com/kiriti.garmilla",
+                      name: "LinkedIn",
+                      icon: "💼",
+                      color: "hover:text-blue-400",
+                      href: "https://www.linkedin.com/in/kiriti-rama-sai-garimilla-980070247",
                     },
                     {
                       name: "Email",
                       icon: "✉️",
                       color: "hover:text-cyan-400",
                       href: "mailto:kiritirs0416@gmail.com",
+                    },
+                    {
+                      name: "Phone",
+                      icon: "📞",
+                      color: "hover:text-green-400",
+                      href: "tel:+4915511051410",
+                    },
+                    {
+                      name: "GitHub",
+                      icon: "🐙",
+                      color: "hover:text-gray-400",
+                      href: "https://github.com/kiritirs0416",
                     },
                   ].map((social) => (
                     <motion.a
@@ -220,7 +199,7 @@ export default function ContactSection() {
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className={`flex items-center gap-2 p-3 rounded-lg glass-morphism border border-white/10 text-white/80 transition-colors ${social.color}`}
+                      className={`flex items-center gap-2 p-3 rounded-lg glass-morphism border border-white/10 text-muted-foreground transition-colors ${social.color}`}
                     >
                       <span className="text-lg">{social.icon}</span>
                       <span>{social.name}</span>
@@ -240,11 +219,11 @@ export default function ContactSection() {
           className="mt-20 pt-8 border-t border-white/10 text-center"
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-white/60">© 2026 Kiriti Rama Sai Garimilla. Crafted with ❤️ and innovative embedded systems engineering.</div>
+            <div className="text-muted-foreground">© 2026 Kiriti Rama Sai Garimilla. Crafted with ❤️ and innovative embedded systems engineering.</div>
 
             <div className="flex items-center gap-4">
               <div className="w-16 h-1 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full animate-pulse" />
-              <span className="text-white/40 text-sm">Powered by Next.js & Three.js</span>
+              <span className="text-muted-foreground text-sm">Powered by Next.js & Three.js</span>
             </div>
           </div>
         </motion.footer>

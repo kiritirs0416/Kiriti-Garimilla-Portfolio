@@ -9,13 +9,13 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 const sora = Sora({ subsets: ["latin"], variable: "--font-sora" })
 
 export const metadata: Metadata = {
-  title: "Kiriti Rama Sai Garimilla - Embedded Systems & Robotics Developer",
-  description: "Proactive embedded systems developer and robotics enthusiast. Building innovative solutions through continuous learning and technical excellence.",
-  keywords: ["embedded systems", "robotics", "Arduino", "YOLO", "electronics", "portfolio"],
+  title: "Kiriti Rama Sai Garimilla | Robotics Engineer | Embedded Systems | IoT Developer",
+  description: "A proactive Robotics Master's student at THD Germany specializing in embedded systems, IoT, AI, and robotics engineering.",
+  keywords: ["Robotics", "Embedded Systems", "IoT", "Python", "C", "AI", "Portfolio"],
   authors: [{ name: "Kiriti Rama Sai Garimilla" }],
   openGraph: {
-    title: "Kiriti Rama Sai Garimilla - Embedded Systems & Robotics Developer",
-    description: "Proactive embedded systems developer and robotics enthusiast. Building innovative solutions through continuous learning and technical excellence.",
+    title: "Kiriti Rama Sai Garimilla | Robotics Engineer | Embedded Systems | IoT Developer",
+    description: "A proactive Robotics Master's student at THD Germany specializing in embedded systems, IoT, AI, and robotics engineering.",
     type: "website",
   },
     generator: 'senotron'

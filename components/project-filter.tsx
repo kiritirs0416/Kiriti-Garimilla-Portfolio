@@ -5,10 +5,9 @@ import { Button } from "@/components/ui/button"
 
 const filters = [
   { id: "all", label: "All Projects", icon: "🌌" },
-  { id: "frontend", label: "Frontend", icon: "🎨" },
-  { id: "backend", label: "Backend", icon: "⚙️" },
+  { id: "iot", label: "IoT & Embedded", icon: "🔌" },
   { id: "ai", label: "AI/ML", icon: "🤖" },
-  { id: "opensource", label: "Open Source", icon: "🔓" },
+  { id: "rf", label: "RF & Simulation", icon: "📡" },
 ]
 
 interface ProjectFilterProps {
